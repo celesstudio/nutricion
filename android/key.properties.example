@@ -1,0 +1,24 @@
+# Plantilla de `android/key.properties`, el fichero que le dice a Gradle con
+# que clave firmar la app publicada. Copialo al lado con el nombre
+# `key.properties` y rellena las contrasenas que usaste al crear el almacen.
+#
+# El fichero de verdad no se sube al repositorio: lleva las contrasenas en
+# claro. Lo ignora `.gitignore`, junto con los `.jks`.
+#
+# Para crear el almacen de claves, desde la raiz del proyecto:
+#
+#   keytool -genkey -v -keystore android/nutricion.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias nutricion
+#
+# Los 10000 dias (unos 27 anos) son la recomendacion de Google: la clave tiene
+# que seguir viva mientras la app reciba actualizaciones.
+#
+# GUARDA UNA COPIA DEL .jks FUERA DEL PROYECTO. Si se pierde, Android ya no
+# deja instalar versiones nuevas encima de las viejas, y desinstalar para
+# reinstalar borra la base de datos del usuario con todo su historial.
+
+storePassword=la-contrasena-del-almacen
+keyPassword=la-contrasena-de-la-clave
+keyAlias=nutricion
+# Ruta relativa a `android/`.
+storeFile=nutricion.jks
